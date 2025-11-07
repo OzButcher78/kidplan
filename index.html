@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kid Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'theme-primary': 'var(--theme-primary)',
+              'theme-secondary': 'var(--theme-secondary)',
+              'theme-accent': 'var(--theme-accent)',
+              'theme-text': 'var(--theme-text)',
+              'theme-bg': 'var(--theme-bg)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        /* == PRINT STYLES == */
+
+        /* 1. Page layout for printing */
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        /* 2. Print-specific media query */
+        @media print {
+            body {
+                color: #000 !important;
+                background-color: #fff !important;
+                -webkit-print-color-adjust: exact; /* Ensure background colors in print view are rendered */
+                print-color-adjust: exact;
+            }
+            /* Utility class to hide any element from printing */
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-100">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
